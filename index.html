@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Training & Ernährung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">💪</div>
+        <div>
+          <div class="title">Training & Ernährung</div>
+          <div class="subtitle">Dein Tracker – lokal, schnell, simpel</div>
+        </div>
+      </div>
+
+      <div class="dateRow">
+        <label class="label" for="date">Datum</label>
+        <input id="date" type="date" />
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Navigation">
+      <button class="tab active" data-tab="tab-today" role="tab" aria-selected="true">Heute</button>
+      <button class="tab" data-tab="tab-progress" role="tab" aria-selected="false">Progress</button>
+      <button class="tab" data-tab="tab-history" role="tab" aria-selected="false">Verlauf</button>
+      <button class="tab" data-tab="tab-settings" role="tab" aria-selected="false">Settings</button>
+    </nav>
+
+    <main class="content">
+      <!-- TODAY TAB -->
+      <section id="tab-today" class="panel active" role="tabpanel">
+        <div class="grid">
+          <section class="card">
+            <h2>Training</h2>
+
+            <div class="segmented" role="group" aria-label="Training oder Restday">
+              <button id="btnTraining" class="segBtn active" type="button">Training</button>
+              <button id="btnRest" class="segBtn" type="button">Restday</button>
+            </div>
+
+            <label class="label" for="plan">Trainingsplan / Notizen</label>
+            <textarea id="plan" rows="3" placeholder="z.B. Glutes: Hip Thrust, RDL, Abduction…"></textarea>
+
+            <div class="row2">
+              <div>
+                <label class="label" for="burnedKcal">Verbrannte Kalorien</label>
+                <input id="burnedKcal" inputmode="decimal" placeholder="z.B. 450" />
+              </div>
+              <div>
+                <label class="label" for="steps">Schritte</label>
+                <input id="steps" inputmode="numeric" placeholder="z.B. 10000" />
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Ernährung</h2>
+
+            <div class="row2">
+              <div>
+                <label class="label" for="kcal">Kalorien</label>
+                <input id="kcal" inputmode="decimal" placeholder="z.B. 1650" />
+              </div>
+              <div>
+                <label class="label" for="protein">Protein (g)</label>
+                <input id="protein" inputmode="decimal" placeholder="z.B. 120" />
+              </div>
+            </div>
+
+            <div class="row3">
+              <div>
+                <label class="label" for="carbs">Kohlenhydrate (g)</label>
+                <input id="carbs" inputmode="decimal" placeholder="z.B. 160" />
+              </div>
+              <div>
+                <label class="label" for="fat">Fette (g)</label>
+                <input id="fat" inputmode="decimal" placeholder="z.B. 55" />
+              </div>
+              <div>
+                <label class="label" for="sugar">Zucker (g)</label>
+                <input id="sugar" inputmode="decimal" placeholder="z.B. 35" />
+              </div>
+            </div>
+
+            <div class="hint">
+              Tipp: Wenn du nur Kalorien & Protein trackst, reicht das oft schon – aber du hast alles drin. ✨
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Körper & Maße</h2>
+
+            <div class="row2">
+              <div>
+                <label class="label" for="weight">Gewicht (kg)</label>
+                <input id="weight" inputmode="decimal" placeholder="z.B. 63.4" />
+              </div>
+              <div>
+                <label class="label" for="scaleNote">Skala/Notiz</label>
+                <input id="scaleNote" placeholder="z.B. Zyklus, Wasser, Salz, Schlaf…" />
+              </div>
+            </div>
+
+            <details class="details">
+              <summary>Umfänge eintragen (cm)</summary>
+              <div class="measures">
+                <div class="row2">
+                  <div><label class="label" for="armL">Arm L</label><input id="armL" inputmode="decimal" /></div>
+                  <div><label class="label" for="armR">Arm R</label><input id="armR" inputmode="decimal" /></div>
+                </div>
+
+                <div class="row2">
+                  <div><label class="label" for="chest">Brust</label><input id="chest" inputmode="decimal" /></div>
+                  <div><label class="label" for="torso">Corpus</label><input id="torso" inputmode="decimal" /></div>
+                </div>
+
+                <div class="row3">
+                  <div><label class="label" for="waist">Taille</label><input id="waist" inputmode="decimal" /></div>
+                  <div><label class="label" for="belly">Bauch</label><input id="belly" inputmode="decimal" /></div>
+                  <div><label class="label" for="hips">Hüfte</label><input id="hips" inputmode="decimal" /></div>
+                </div>
+
+                <div class="row2">
+                  <div><label class="label" for="thighL">Oberschenkel L</label><input id="thighL" inputmode="decimal" /></div>
+                  <div><label class="label" for="thighR">Oberschenkel R</label><input id="thighR" inputmode="decimal" /></div>
+                </div>
+
+                <div class="row2">
+                  <div><label class="label" for="calfL">Wade L</label><input id="calfL" inputmode="decimal" /></div>
+                  <div><label class="label" for="calfR">Wade R</label><input id="calfR" inputmode="decimal" /></div>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="actions">
+          <button id="save" class="btn primary" type="button">Speichern</button>
+          <button id="copyYesterday" class="btn" type="button">Von gestern übernehmen</button>
+          <button id="clearDay" class="btn danger" type="button">Tag leeren</button>
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PROGRESS TAB -->
+      <section id="tab-progress" class="panel" role="tabpanel">
+        <section class="card">
+          <div class="cardTop">
+            <h2>Progress Übersicht</h2>
+            <div class="pill" id="progressHint">Letzte 30 Tage (sofern vorhanden)</div>
+          </div>
+
+          <div class="statsRow">
+            <div class="stat">
+              <div class="statLabel">Ø Gewicht (7 Tage)</div>
+              <div class="statValue" id="avgWeight7">—</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">Ø Schritte</div>
+              <div class="statValue" id="avgSteps">—</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">Ø Kalorien</div>
+              <div class="statValue" id="avgKcal">—</div>
+            </div>
+          </div>
+
+          <div class="chartGrid">
+            <div class="chartCard">
+              <div class="chartTitle">Gewicht</div>
+              <svg id="chartWeight" class="chart" viewBox="0 0 300 120" aria-label="Gewicht Verlauf"></svg>
+              <div class="chartMeta" id="metaWeight">—</div>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTitle">Schritte</div>
+              <svg id="chartSteps" class="chart" viewBox="0 0 300 120" aria-label="Schritte Verlauf"></svg>
+              <div class="chartMeta" id="metaSteps">—</div>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTitle">Kalorien</div>
+              <svg id="chartKcal" class="chart" viewBox="0 0 300 120" aria-label="Kalorien Verlauf"></svg>
+              <div class="chartMeta" id="metaKcal">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Maße – letzter Stand</h2>
+          <div id="latestMeasures" class="measuresSummary">Noch keine Maße gespeichert.</div>
+        </section>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section id="tab-history" class="panel" role="tabpanel">
+        <section class="card">
+          <div class="cardTop">
+            <h2>Verlauf</h2>
+            <div class="pill">Tippe auf einen Tag zum Laden</div>
+          </div>
+          <div id="historyList" class="history"></div>
+        </section>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="panel" role="tabpanel">
+        <section class="card">
+          <h2>Backup</h2>
+          <p class="muted">
+            Deine Daten sind nur auf diesem Gerät im Browser gespeichert.
+            Du kannst sie hier exportieren und später wieder importieren.
+          </p>
+
+          <div class="actionsCol">
+            <button id="exportBtn" class="btn primary" type="button">Daten exportieren (JSON)</button>
+            <label class="fileLabel btn" for="importFile">Daten importieren (JSON)</label>
+            <input id="importFile" type="file" accept="application/json" />
+            <button id="wipeAll" class="btn danger" type="button">Alles löschen</button>
+            <div id="settingsStatus" class="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="card gradientCard">
+          <h2>Home Screen</h2>
+          <p class="muted">
+            iPhone: Safari öffnen → Teilen → <b>Zum Home-Bildschirm</b>.
+            Dann wirkt es wie eine richtige App.
+          </p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

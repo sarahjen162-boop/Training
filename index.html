@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Training & Körper</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,54 +16,54 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 15% 0%, rgba(239, 68, 68, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(220, 38, 38, 0.12) 0%, transparent 38%),
-        linear-gradient(165deg, #090b0e 0%, #0e1116 55%, #13171f 100%);
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.12) 0%, transparent 40%),
+        linear-gradient(165deg, #070b0d 0%, #0b1114 55%, #0e1619 100%);
       background-attachment: fixed;
       color: #f8fafc;
       min-height: 100vh;
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 26, 34, 0.94) 0%, rgba(15, 18, 24, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(16, 24, 28, 0.94) 0%, rgba(11, 17, 20, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     .input-blue {
-      background: linear-gradient(180deg, #0d1016 0%, #12161e 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(180deg, #090f12 0%, #0d1519 100%);
+      border: 1px solid rgba(52, 211, 153, 0.16);
       color: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
     .input-blue:focus {
       outline: none;
-      border-color: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.24);
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.26);
     }
     .input-blue::placeholder {
-      color: #64748b;
+      color: #647c7b;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       color: #ffffff;
-      box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.45);
-      border-color: rgba(248, 113, 113, 0.65);
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.42);
+      border-color: rgba(52, 211, 153, 0.65);
     }
     .seg-btn.active {
-      background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.38);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
     }
     .seg-week.active-a {
-      background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+      background: linear-gradient(135deg, #047857 0%, #10b981 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
     .seg-week.active-b {
-      background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
     }
     .panel { display: none; }
     .panel.active { display: block; animation: fadeIn 0.22s ease-out; }
@@ -74,16 +75,16 @@
     details summary::after {
       content: '▾';
       transition: transform 0.2s;
-      color: #ef4444;
+      color: #10b981;
     }
     details[open] summary::after {
       transform: rotate(180deg);
     }
-    /* Sportliche Scrollbar im Dunkel-Rot-Design */
+    /* Sportliche Scrollbar im Midnight-Emerald-Design */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0b0d11; }
-    ::-webkit-scrollbar-thumb { background: #2d3442; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
+    ::-webkit-scrollbar-track { background: #070b0d; }
+    ::-webkit-scrollbar-thumb { background: #1e3533; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
   </style>
 </head>
 <body class="antialiased pb-12">
@@ -91,9 +92,9 @@
 
     <!-- HEADER / TOPBAR -->
     <header class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5 relative overflow-hidden">
-      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-80"></div>
+      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-80"></div>
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 via-red-600 to-rose-900 flex items-center justify-center text-2xl shadow-lg shadow-red-600/30 border border-red-400/30 shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-950 flex items-center justify-center text-2xl shadow-lg shadow-emerald-700/35 border border-emerald-300/30 shrink-0">
           💪
         </div>
         <div>
@@ -101,18 +102,18 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3 bg-[#0c0f14]/90 border border-white/10 rounded-xl px-3.5 py-2 self-start sm:self-auto shadow-inner">
-        <label for="date" class="text-xs font-extrabold uppercase tracking-wider text-red-400">Datum</label>
+      <div class="flex items-center gap-3 bg-[#090f12]/90 border border-emerald-400/15 rounded-xl px-3.5 py-2 self-start sm:self-auto shadow-inner">
+        <label for="date" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Datum</label>
         <input id="date" type="date" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer" />
       </div>
     </header>
 
     <!-- NAVIGATION TABS -->
     <nav class="grid grid-cols-4 gap-2 mb-6" role="tablist" aria-label="Navigation">
-      <button class="tab-btn active rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#141820]/85 hover:bg-[#1c212c] hover:text-white transition cursor-pointer" data-tab="tab-today" role="tab" aria-selected="true">Heute</button>
-      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#141820]/85 hover:bg-[#1c212c] hover:text-white transition cursor-pointer" data-tab="tab-progress" role="tab" aria-selected="false">Progress</button>
-      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#141820]/85 hover:bg-[#1c212c] hover:text-white transition cursor-pointer" data-tab="tab-history" role="tab" aria-selected="false">Verlauf</button>
-      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#141820]/85 hover:bg-[#1c212c] hover:text-white transition cursor-pointer" data-tab="tab-settings" role="tab" aria-selected="false">Settings</button>
+      <button class="tab-btn active rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#10181c]/85 hover:bg-[#172328] hover:text-white transition cursor-pointer" data-tab="tab-today" role="tab" aria-selected="true">Heute</button>
+      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#10181c]/85 hover:bg-[#172328] hover:text-white transition cursor-pointer" data-tab="tab-progress" role="tab" aria-selected="false">Progress</button>
+      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#10181c]/85 hover:bg-[#172328] hover:text-white transition cursor-pointer" data-tab="tab-history" role="tab" aria-selected="false">Verlauf</button>
+      <button class="tab-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold tracking-wide text-slate-300 border border-white/10 bg-[#10181c]/85 hover:bg-[#172328] hover:text-white transition cursor-pointer" data-tab="tab-settings" role="tab" aria-selected="false">Settings</button>
     </nav>
 
     <main>
@@ -124,19 +125,19 @@
           <section class="glass-card rounded-2xl p-5 lg:col-span-7 flex flex-col gap-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-lg font-extrabold uppercase tracking-wide text-white flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-xs rotate-45 bg-gradient-to-tr from-red-600 to-red-400 shadow-sm shadow-red-500/60"></span>
+                <span class="w-2.5 h-2.5 rounded-xs rotate-45 bg-gradient-to-tr from-emerald-600 to-emerald-400 shadow-sm shadow-emerald-500/60"></span>
                 Training
               </h2>
 
               <!-- Woche A / B Umschalter -->
-              <div class="inline-flex p-1 rounded-xl bg-[#0b0e13] border border-white/10" role="group" aria-label="Woche A oder B">
+              <div class="inline-flex p-1 rounded-xl bg-[#090f12] border border-white/10" role="group" aria-label="Woche A oder B">
                 <button id="btnWeekA" type="button" class="seg-week active-a px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-300 transition cursor-pointer">Woche A</button>
                 <button id="btnWeekB" type="button" class="seg-week px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-300 transition cursor-pointer">Woche B</button>
               </div>
             </div>
 
             <!-- Training / Restday Umschalter -->
-            <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#0b0e13] border border-white/10" role="group" aria-label="Training oder Restday">
+            <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#090f12] border border-white/10" role="group" aria-label="Training oder Restday">
               <button id="btnTraining" type="button" class="seg-btn active py-2 rounded-lg text-sm font-bold tracking-wide text-slate-300 transition cursor-pointer">Training</button>
               <button id="btnRest" type="button" class="seg-btn py-2 rounded-lg text-sm font-bold tracking-wide text-slate-300 transition cursor-pointer">Restday</button>
             </div>
@@ -144,18 +145,29 @@
             <!-- Übungsbereich (wird bei Restday sanft ausgeblendet) -->
             <div id="trainingDetailsWrap" class="flex flex-col gap-4">
               <!-- Vorlagen-Leiste -->
-              <div class="bg-gradient-to-r from-[#171b24] to-[#12151c] border border-white/10 rounded-xl p-3.5 flex flex-col gap-2.5">
+              <div class="bg-gradient-to-r from-[#0f1a1d] to-[#0b1316] border border-emerald-400/15 rounded-xl p-3.5 flex flex-col gap-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-red-400">Vorlagen</span>
-                  <button id="saveAsTemplateBtn" type="button" class="text-xs font-semibold text-red-400 hover:text-red-300 underline underline-offset-2 cursor-pointer">
-                    Aktuellen Plan als Vorlage speichern
-                  </button>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Vorlagen (1-Klick laden)</span>
+                  <div class="flex items-center gap-3">
+                    <button id="newTemplateBtn" type="button" class="text-xs font-bold text-emerald-300 hover:text-white transition cursor-pointer">
+                      + Neue Vorlage
+                    </button>
+                    <button id="saveAsTemplateBtn" type="button" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2 cursor-pointer">
+                      Plan als Vorlage speichern
+                    </button>
+                  </div>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="quickTemplateButtons"></div>
+                <div class="flex flex-col sm:flex-row gap-2 pt-1 border-t border-white/5">
                   <select id="templateSelect" class="input-blue rounded-xl px-3 py-2 text-sm flex-1 cursor-pointer"></select>
-                  <button id="loadTemplateBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white text-sm font-bold shadow-md shadow-red-600/25 transition cursor-pointer whitespace-nowrap">
-                    Vorlage laden
-                  </button>
+                  <div class="flex gap-2">
+                    <button id="loadTemplateBtn" type="button" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-500 hover:from-emerald-600 hover:to-emerald-400 text-white text-sm font-bold shadow-md shadow-emerald-700/30 transition cursor-pointer whitespace-nowrap">
+                      Vorlage laden
+                    </button>
+                    <button id="deleteTemplateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-red-950/45 hover:bg-red-900/60 border border-red-500/35 text-red-300 hover:text-red-200 text-sm font-bold transition cursor-pointer whitespace-nowrap" title="Ausgewählte Vorlage löschen" aria-label="Ausgewählte Vorlage löschen">
+                      Löschen
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -170,21 +182,21 @@
 
                 <div id="exerciseList" class="flex flex-col gap-2.5"></div>
 
-                <button id="addExerciseBtn" type="button" class="mt-1 w-full py-2.5 px-4 rounded-xl border border-dashed border-red-500/45 bg-red-950/20 hover:bg-red-950/35 hover:border-red-400/70 text-red-300 hover:text-white text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                <button id="addExerciseBtn" type="button" class="mt-1 w-full py-2.5 px-4 rounded-xl border border-dashed border-emerald-500/45 bg-emerald-950/25 hover:bg-emerald-950/45 hover:border-emerald-400/70 text-emerald-300 hover:text-white text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
                   <span>+</span> Übung hinzufügen
                 </button>
               </div>
             </div>
 
             <!-- Restday Hinweis (nur sichtbar bei Restday) -->
-            <div id="restdayBanner" class="hidden rounded-xl border border-red-500/30 bg-gradient-to-r from-red-950/35 via-[#161922] to-red-950/25 p-4 text-sm text-slate-200 text-center">
-              🛌 Heute ist <b class="text-red-400">Restday</b>. Regeneration ist genauso wichtig wie das Training!
+            <div id="restdayBanner" class="hidden rounded-xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-[#0d191b] to-teal-950/30 p-4 text-sm text-slate-200 text-center">
+              🛌 Heute ist <b class="text-emerald-400">Restday</b>. Regeneration ist genauso wichtig wie das Training!
             </div>
 
             <!-- Verbrannte Kalorien & Notizen -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/10">
               <div class="sm:col-span-1">
-                <label class="block text-xs font-bold uppercase tracking-wider text-red-400 mb-1.5" for="burnedKcal">Verbrannte Kalorien</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5" for="burnedKcal">Verbrannte Kalorien</label>
                 <input id="burnedKcal" inputmode="decimal" placeholder="z.B. 450" class="input-blue w-full rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div class="sm:col-span-2">
@@ -197,13 +209,13 @@
           <!-- KÖRPER & MASSE CARD (5/12 auf Desktop) -->
           <section class="glass-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-4 self-start">
             <h2 class="text-lg font-extrabold uppercase tracking-wide text-white flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-xs rotate-45 bg-gradient-to-tr from-red-600 to-rose-400 shadow-sm shadow-red-500/60"></span>
+              <span class="w-2.5 h-2.5 rounded-xs rotate-45 bg-gradient-to-tr from-emerald-600 to-teal-400 shadow-sm shadow-emerald-500/60"></span>
               Körper &amp; Maße
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-red-400 mb-1.5" for="weight">Gewicht (kg)</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5" for="weight">Gewicht (kg)</label>
                 <input id="weight" inputmode="decimal" placeholder="z.B. 63.4" class="input-blue w-full rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div>
@@ -212,8 +224,8 @@
               </div>
             </div>
 
-            <details class="rounded-xl border border-white/10 bg-[#0d1016]/85 overflow-hidden group">
-              <summary class="flex items-center justify-between px-4 py-3 text-sm font-bold text-slate-200 cursor-pointer select-none hover:bg-[#151922] transition">
+            <details class="rounded-xl border border-white/10 bg-[#090f12]/85 overflow-hidden group">
+              <summary class="flex items-center justify-between px-4 py-3 text-sm font-bold text-slate-200 cursor-pointer select-none hover:bg-[#111c20] transition">
                 <span>Umfänge eintragen (cm)</span>
               </summary>
               <div class="px-4 pb-4 pt-2 flex flex-col gap-3 border-t border-white/10">
@@ -245,16 +257,16 @@
 
         <!-- ACTION BAR -->
         <div class="mt-5 glass-card rounded-2xl p-4 flex flex-wrap items-center gap-3">
-          <button id="save" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-extrabold uppercase tracking-wider text-xs sm:text-sm shadow-lg shadow-red-600/30 transition cursor-pointer">
+          <button id="save" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 hover:from-emerald-600 hover:to-teal-400 text-white font-extrabold uppercase tracking-wider text-xs sm:text-sm shadow-lg shadow-emerald-700/35 transition cursor-pointer">
             Speichern
           </button>
-          <button id="copyYesterday" type="button" class="px-4 py-2.5 rounded-xl bg-[#181d27] hover:bg-[#222836] border border-white/10 text-slate-200 font-semibold text-sm transition cursor-pointer">
+          <button id="copyYesterday" type="button" class="px-4 py-2.5 rounded-xl bg-[#101c1e] hover:bg-[#17282b] border border-emerald-400/15 text-slate-200 font-semibold text-sm transition cursor-pointer">
             Von gestern übernehmen
           </button>
           <button id="clearDay" type="button" class="px-4 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-500/35 text-red-300 font-semibold text-sm transition cursor-pointer">
             Tag leeren
           </button>
-          <div id="status" class="text-sm font-bold text-red-400 ml-auto" aria-live="polite"></div>
+          <div id="status" class="text-sm font-bold text-emerald-400 ml-auto" aria-live="polite"></div>
         </div>
       </section>
 
@@ -264,28 +276,28 @@
           <section class="glass-card rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
               <h2 class="text-lg font-extrabold uppercase tracking-wide text-white">Progress Übersicht</h2>
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-950/60 text-red-300 border border-red-500/35">Letzte 30 Tage</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/35">Letzte 30 Tage</span>
             </div>
 
             <!-- KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-              <div class="rounded-xl bg-[#0d1016]/90 border border-white/10 p-4">
+              <div class="rounded-xl bg-[#090f12]/90 border border-emerald-400/15 p-4">
                 <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Ø Gewicht (7 Tage)</div>
                 <div id="avgWeight7" class="text-2xl font-black text-white">—</div>
               </div>
-              <div class="rounded-xl bg-[#0d1016]/90 border border-white/10 p-4">
+              <div class="rounded-xl bg-[#090f12]/90 border border-emerald-400/15 p-4">
                 <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Ø Verbr. Kalorien</div>
                 <div id="avgBurned" class="text-2xl font-black text-white">—</div>
               </div>
-              <div class="rounded-xl bg-[#0d1016]/90 border border-white/10 p-4">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-red-400 mb-1">Trainingstage</div>
-                <div id="trainingDaysCount" class="text-2xl font-black text-red-400">0</div>
+              <div class="rounded-xl bg-[#090f12]/90 border border-emerald-400/15 p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1">Trainingstage</div>
+                <div id="trainingDaysCount" class="text-2xl font-black text-emerald-400">0</div>
               </div>
             </div>
 
             <!-- Charts Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="rounded-xl bg-[#0d1016]/90 border border-white/10 p-4">
+              <div class="rounded-xl bg-[#090f12]/90 border border-white/10 p-4">
                 <div class="flex items-center justify-between mb-2">
                   <div class="text-sm font-bold text-white">Gewicht (kg)</div>
                   <div id="metaWeight" class="text-xs font-medium text-slate-400">—</div>
@@ -293,7 +305,7 @@
                 <svg id="chartWeight" class="w-full h-36 overflow-visible" viewBox="0 0 320 120" aria-label="Gewicht Verlauf"></svg>
               </div>
 
-              <div class="rounded-xl bg-[#0d1016]/90 border border-white/10 p-4">
+              <div class="rounded-xl bg-[#090f12]/90 border border-white/10 p-4">
                 <div class="flex items-center justify-between mb-2">
                   <div class="text-sm font-bold text-white">Verbrannte Kalorien</div>
                   <div id="metaBurned" class="text-xs font-medium text-slate-400">—</div>
@@ -315,7 +327,7 @@
         <section class="glass-card rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 class="text-lg font-extrabold uppercase tracking-wide text-white">Verlauf</h2>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-950/60 text-red-300 border border-red-500/35">Tippe auf einen Tag zum Laden</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/35">Tippe auf einen Tag zum Laden</span>
           </div>
           <div id="historyList" class="flex flex-col gap-2.5"></div>
         </section>
@@ -333,10 +345,13 @@
             </div>
 
             <div class="flex flex-col gap-2.5">
-              <button id="exportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold text-sm shadow-md shadow-red-600/25 transition cursor-pointer">
-                Daten exportieren (JSON)
+              <button id="exportExcelBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-500 hover:from-emerald-600 hover:to-emerald-400 text-white font-bold text-sm shadow-md shadow-emerald-700/30 transition cursor-pointer">
+                Als Excel exportieren (.xlsx)
               </button>
-              <label for="importFile" class="w-full py-2.5 px-4 rounded-xl bg-[#181d27] hover:bg-[#222836] border border-white/10 text-slate-200 font-semibold text-sm text-center transition cursor-pointer">
+              <button id="exportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#101c1e] hover:bg-[#17282b] border border-emerald-400/15 text-slate-200 font-semibold text-sm transition cursor-pointer">
+                JSON-Backup exportieren
+              </button>
+              <label for="importFile" class="w-full py-2.5 px-4 rounded-xl bg-[#101c1e] hover:bg-[#17282b] border border-emerald-400/15 text-slate-200 font-semibold text-sm text-center transition cursor-pointer">
                 Daten importieren (JSON)
               </label>
               <input id="importFile" type="file" accept="application/json" class="hidden" />
@@ -344,18 +359,18 @@
                 Alle Daten löschen
               </button>
             </div>
-            <div id="settingsStatus" class="text-sm font-bold text-red-400" aria-live="polite"></div>
+            <div id="settingsStatus" class="text-sm font-bold text-emerald-400" aria-live="polite"></div>
           </section>
 
-          <section class="glass-card rounded-2xl p-5 bg-gradient-to-br from-[#1d1418] via-[#151821] to-[#10131a] border border-red-500/25 flex flex-col justify-between gap-4">
+          <section class="glass-card rounded-2xl p-5 bg-gradient-to-br from-[#0e2624] via-[#0c1a1c] to-[#081013] border border-emerald-500/25 flex flex-col justify-between gap-4">
             <div>
               <h2 class="text-lg font-extrabold uppercase tracking-wide text-white mb-2">Als App nutzen</h2>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Öffne diese Datei oder Seite auf dem <b class="text-white">iPhone</b> in Safari, tippe auf <b class="text-white">Teilen</b> und wähle <b class="text-red-400">„Zum Home-Bildschirm“</b>. So öffnet sich dein Tracker im Vollbild wie eine echte App.
+                Öffne diese Datei oder Seite auf dem <b class="text-white">iPhone</b> in Safari, tippe auf <b class="text-white">Teilen</b> und wähle <b class="text-emerald-400">„Zum Home-Bildschirm“</b>. So öffnet sich dein Tracker im Vollbild wie eine echte App.
               </p>
             </div>
-            <div class="text-xs font-medium text-red-300/90 border-t border-white/10 pt-3">
-              Vorlagen-Tipp: Im Tab „Heute“ kannst du deinen aktuellen Plan jederzeit anpassen und über „Aktuellen Plan als Vorlage speichern“ neu sichern.
+            <div class="text-xs font-medium text-emerald-300/90 border-t border-white/10 pt-3">
+              Vorlagen-Tipp: Im Tab „Heute“ kannst du jederzeit über „+ Neue Vorlage“ eigene Vorlagen anlegen, deinen aktuellen Plan speichern oder nicht mehr benötigte Vorlagen über „Löschen“ entfernen.
             </div>
           </section>
         </div>
@@ -365,60 +380,78 @@
 
   <!-- MODAL (ersatz für alert/confirm/prompt) -->
   <div id="modalBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="glass-card rounded-2xl max-w-sm w-full p-5 flex flex-col gap-4 border border-red-500/30">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-5 flex flex-col gap-4 border border-emerald-500/30">
       <h3 id="modalTitle" class="text-base font-extrabold uppercase tracking-wide text-white">Hinweis</h3>
       <p id="modalMessage" class="text-sm text-slate-300"></p>
       <input id="modalInput" type="text" class="input-blue rounded-xl px-3.5 py-2.5 text-sm hidden" placeholder="Name der Vorlage…" />
       <div class="flex items-center justify-end gap-2 mt-1">
-        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl bg-[#181d27] hover:bg-[#222836] border border-white/10 text-slate-200 text-sm font-semibold cursor-pointer hidden">Abbrechen</button>
-        <button id="modalOk" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white text-sm font-bold cursor-pointer">OK</button>
+        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl bg-[#101c1e] hover:bg-[#17282b] border border-emerald-400/15 text-slate-200 text-sm font-semibold cursor-pointer hidden">Abbrechen</button>
+        <button id="modalOk" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-500 hover:from-emerald-600 hover:to-emerald-400 text-white text-sm font-bold cursor-pointer">OK</button>
       </div>
     </div>
   </div>
 
   <script>
     (() => {
-      const STORAGE_KEY = 'training_body_tracker_v2';
-      const MEASURE_IDS = ['armL','armR','chest','torso','waist','belly','hips','thighL','thighR','calfL','calfR'];
+      const STORAGE_KEY = 'training_koerper_v1';
+      const MEASURE_IDS = ['armL', 'armR', 'chest', 'torso', 'waist', 'belly', 'hips', 'thighL', 'thighR', 'calfL', 'calfR'];
       const MEASURE_LABELS = {
-        armL: 'Arm L', armR: 'Arm R', chest: 'Brust', torso: 'Corpus',
+        armL: 'Arm L', armR: 'Arm R',
+        chest: 'Brust', torso: 'Corpus',
         waist: 'Taille', belly: 'Bauch', hips: 'Hüfte',
-        thighL: 'Oberschenkel L', thighR: 'Oberschenkel R', calfL: 'Wade L', calfR: 'Wade R'
+        thighL: 'Oberschenkel L', thighR: 'Oberschenkel R',
+        calfL: 'Wade L', calfR: 'Wade R'
       };
 
-      // Standard-Vorlagen für Woche A & B zum sofortigen Ausprobieren
+      const todayISO = () => new Date().toISOString().slice(0, 10);
+      const parseNum = (val) => {
+        if (val === undefined || val === null || String(val).trim() === '') return null;
+        const n = parseFloat(String(val).replace(',', '.'));
+        return Number.isFinite(n) ? n : null;
+      };
+
+      // Standard-Vorlagen nach Muskelgruppe / Kategorie
       const DEFAULT_TEMPLATES = [
         {
-          id: 'tpl-a-1',
-          name: 'Woche A – Unterkörper / Glutes',
-          week: 'A',
+          id: 'tpl-glute',
+          name: 'Glute/Unterkörper',
           exercises: [
             { name: 'Hip Thrust', sets: '4 × 8-10', weight: '60', note: '' },
-            { name: 'Rumänisches Kreuzheben (RDL)', sets: '3 × 10', weight: '40', note: '' },
-            { name: 'Beinpresse', sets: '3 × 12', weight: '90', note: '' },
-            { name: 'Abduktion', sets: '3 × 15', weight: '35', note: '' }
-          ]
-        },
-        {
-          id: 'tpl-a-2',
-          name: 'Woche A – Oberkörper',
-          week: 'A',
-          exercises: [
-            { name: 'Latzug', sets: '3 × 10-12', weight: '35', note: '' },
-            { name: 'Schrägbankdrücken (KH)', sets: '3 × 10', weight: '10', note: 'pro Hand' },
-            { name: 'Seitheben', sets: '3 × 12-15', weight: '5', note: '' },
-            { name: 'Kabelrudern', sets: '3 × 10', weight: '30', note: '' }
-          ]
-        },
-        {
-          id: 'tpl-b-1',
-          name: 'Woche B – Ganzkörper Kraft',
-          week: 'B',
-          exercises: [
-            { name: 'Kniebeugen / Goblet Squat', sets: '4 × 8', weight: '45', note: '' },
-            { name: 'Schulterdrücken (KH)', sets: '3 × 10', weight: '8', note: '' },
+            { name: 'Romanian Deadlift (RDL)', sets: '3 × 10', weight: '40', note: '' },
+            { name: 'Smith Machine Squats', sets: '3 × 10', weight: '40', note: '' },
             { name: 'Bulgarian Split Squats', sets: '3 × 10', weight: '10', note: 'pro Seite' },
-            { name: 'Face Pulls', sets: '3 × 15', weight: '15', note: '' }
+            { name: 'Abductions', sets: '3 × 15', weight: '35', note: '' },
+            { name: 'Pendulum Kickbacks', sets: '3 × 12', weight: '20', note: 'pro Seite' }
+          ]
+        },
+        {
+          id: 'tpl-upper',
+          name: 'Oberkörper/Rücken/Brust',
+          exercises: [
+            { name: 'Lat Pulldown', sets: '3 × 10-12', weight: '35', note: '' },
+            { name: 'Seated Cable Row', sets: '3 × 10-12', weight: '30', note: '' },
+            { name: 'Incline Dumbbell Press', sets: '3 × 10', weight: '10', note: 'pro Hand' },
+            { name: 'Face Pulls', sets: '3 × 15', weight: '15', note: '' },
+            { name: 'Shoulder Press', sets: '3 × 10', weight: '8', note: 'pro Hand' }
+          ]
+        },
+        {
+          id: 'tpl-cardio',
+          name: 'Cardio',
+          exercises: [
+            { name: 'Stairmaster', sets: '1 × 20 Min', weight: '', note: 'Stufe 7-8' },
+            { name: 'Laufband Steigung', sets: '1 × 15 Min', weight: '', note: 'Steigung 10%, 4.5 km/h' },
+            { name: 'Crosstrainer', sets: '1 × 15 Min', weight: '', note: 'Lockerer Cooldown' }
+          ]
+        },
+        {
+          id: 'tpl-abs',
+          name: 'Bauchworkout',
+          exercises: [
+            { name: 'Cable Crunches', sets: '3 × 12-15', weight: '25', note: '' },
+            { name: 'Reverse Crunches', sets: '3 × 15', weight: '', note: 'Kontrolliert' },
+            { name: 'Plank', sets: '3 × 45-60 Sek', weight: '', note: '' },
+            { name: 'Beinheben', sets: '3 × 12', weight: '', note: '' }
           ]
         }
       ];
@@ -475,33 +508,76 @@
         el._t = setTimeout(() => { el.textContent = ''; }, 3000);
       }
 
-      function todayISO() {
-        const d = new Date();
-        const off = d.getTimezoneOffset();
-        const local = new Date(d.getTime() - off * 60000);
-        return local.toISOString().slice(0, 10);
-      }
-
-      function parseNum(val) {
-        if (val === undefined || val === null || val === '') return null;
-        const n = parseFloat(String(val).replace(',', '.'));
-        return Number.isFinite(n) ? n : null;
-      }
-
       function loadStorage() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            state.entries = parsed.entries || {};
-            state.templates = (Array.isArray(parsed.templates) && parsed.templates.length)
-              ? parsed.templates
-              : JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
-          } else {
-            state.templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+            if (parsed && typeof parsed === 'object') {
+              state.entries = parsed.entries || {};
+              state.templates = Array.isArray(parsed.templates)
+                ? parsed.templates
+                : JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+            }
           }
         } catch (e) {
           console.error('Fehler beim Laden:', e);
+        }
+      }
+
+      // Vorlagen Dropdown & Schnellauswahl-Buttons rendern
+      function renderTemplateSelect() {
+        const sel = $('templateSelect');
+        const quick = $('quickTemplateButtons');
+        const loadBtn = $('loadTemplateBtn');
+        const delBtn = $('deleteTemplateBtn');
+        sel.innerHTML = '';
+        if (quick) quick.innerHTML = '';
+
+        if (state.templates.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Keine Vorlagen vorhanden';
+          sel.appendChild(opt);
+          sel.disabled = true;
+          loadBtn.disabled = true;
+          delBtn.disabled = true;
+          loadBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          delBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          if (quick) quick.classList.add('hidden');
+          return;
+        }
+
+        sel.disabled = false;
+        loadBtn.disabled = false;
+        delBtn.disabled = false;
+        loadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        delBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        if (quick) quick.classList.remove('hidden');
+
+        state.templates.forEach(tpl => {
+          const opt = document.createElement('option');
+          opt.value = tpl.id;
+          opt.textContent = tpl.name;
+          sel.appendChild(opt);
+        });
+
+        if (quick) {
+          state.templates.slice(0, 4).forEach(tpl => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-2.5 py-2 rounded-xl bg-[#090f12] hover:bg-emerald-950/60 border border-emerald-400/15 hover:border-emerald-500/50 text-slate-200 hover:text-white text-xs font-bold transition cursor-pointer truncate';
+            btn.title = `${tpl.name} laden`;
+            btn.textContent = tpl.name;
+            btn.addEventListener('click', () => {
+              currentExercises = JSON.parse(JSON.stringify(tpl.exercises || []));
+              setModeUI('training');
+              renderExercises();
+              sel.value = tpl.id;
+              showStatus(`Vorlage „${tpl.name}“ geladen.`);
+            });
+            quick.appendChild(btn);
+          });
         }
       }
 
@@ -550,18 +626,6 @@
       $('btnTraining').addEventListener('click', () => setModeUI('training'));
       $('btnRest').addEventListener('click', () => setModeUI('rest'));
 
-      // Vorlagen Dropdown rendern
-      function renderTemplateSelect() {
-        const sel = $('templateSelect');
-        sel.innerHTML = '';
-        state.templates.forEach(tpl => {
-          const opt = document.createElement('option');
-          opt.value = tpl.id;
-          opt.textContent = tpl.name;
-          sel.appendChild(opt);
-        });
-      }
-
       // Übungszeilen rendern
       function renderExercises() {
         const list = $('exerciseList');
@@ -569,7 +633,7 @@
 
         if (currentExercises.length === 0) {
           const empty = document.createElement('div');
-          empty.className = 'text-xs text-sky-300/60 text-center py-3 rounded-xl border border-dashed border-sky-400/20';
+          empty.className = 'text-xs text-emerald-300/60 text-center py-3 rounded-xl border border-dashed border-emerald-400/20';
           empty.textContent = 'Noch keine Übungen eingetragen. Lade eine Vorlage oder klicke auf „+ Übung hinzufügen“.';
           list.appendChild(empty);
           return;
@@ -577,7 +641,7 @@
 
         currentExercises.forEach((ex, idx) => {
           const row = document.createElement('div');
-          row.className = 'rounded-xl bg-gradient-to-r from-[#131720] to-[#171b26] border border-white/10 p-2.5 flex flex-col gap-2';
+          row.className = 'rounded-xl bg-gradient-to-r from-[#0e171a] to-[#111d20] border border-emerald-400/10 p-2.5 flex flex-col gap-2';
 
           row.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
@@ -635,10 +699,58 @@
         const tpl = state.templates.find(t => t.id === id);
         if (!tpl) return;
         currentExercises = JSON.parse(JSON.stringify(tpl.exercises || []));
-        if (tpl.week) setWeekUI(tpl.week);
         setModeUI('training');
         renderExercises();
         showStatus(`Vorlage „${tpl.name}“ geladen.`);
+      });
+
+      // Neue leere Vorlage direkt anlegen
+      $('newTemplateBtn').addEventListener('click', async () => {
+        const name = await openModal({
+          title: 'Neue Vorlage erstellen',
+          message: 'Gib einen Namen für die neue Vorlage ein (z.B. Push Day, Pull Day, Full Body):',
+          showInput: true,
+          defaultValue: '',
+          showCancel: true
+        });
+        if (!name) return;
+
+        const baseExercises = currentExercises.filter(e => e.name.trim() !== '').length > 0
+          ? JSON.parse(JSON.stringify(currentExercises.filter(e => e.name.trim() !== '')))
+          : [{ name: '', sets: '3 × 10', weight: '', note: '' }];
+
+        const newTpl = {
+          id: 'tpl-' + Date.now(),
+          name,
+          exercises: baseExercises
+        };
+        state.templates.push(newTpl);
+        persistStorage();
+        renderTemplateSelect();
+        $('templateSelect').value = newTpl.id;
+        currentExercises = JSON.parse(JSON.stringify(newTpl.exercises));
+        setModeUI('training');
+        renderExercises();
+        showStatus(`Neue Vorlage „${name}“ angelegt!`);
+      });
+
+      // Ausgewählte Vorlage löschen
+      $('deleteTemplateBtn').addEventListener('click', async () => {
+        const id = $('templateSelect').value;
+        const tpl = state.templates.find(t => t.id === id);
+        if (!tpl) return;
+
+        const ok = await openModal({
+          title: 'Vorlage löschen?',
+          message: `Möchtest du die Vorlage „${tpl.name}“ wirklich dauerhaft löschen?`,
+          showCancel: true
+        });
+        if (!ok) return;
+
+        state.templates = state.templates.filter(t => t.id !== id);
+        persistStorage();
+        renderTemplateSelect();
+        showStatus(`Vorlage „${tpl.name}“ gelöscht.`);
       });
 
       // Aktuellen Plan als Vorlage speichern
@@ -650,9 +762,9 @@
         }
         const name = await openModal({
           title: 'Vorlage speichern',
-          message: `Wie soll die Vorlage heißen? (Wird für Woche ${currentWeek} gespeichert)`,
+          message: 'Wie soll die neue Vorlage heißen?',
           showInput: true,
-          defaultValue: `Woche ${currentWeek} – Mein Plan`,
+          defaultValue: 'Mein Plan',
           showCancel: true
         });
         if (!name) return;
@@ -660,7 +772,6 @@
         const newTpl = {
           id: 'tpl-' + Date.now(),
           name,
-          week: currentWeek,
           exercises: JSON.parse(JSON.stringify(valid))
         };
         state.templates.push(newTpl);
@@ -761,7 +872,7 @@
       dateInput.addEventListener('change', () => loadDay(dateInput.value));
 
       // Progress & SVG Charts
-      function drawLineChart(svgId, points, color = '#38bdf8') {
+      function drawLineChart(svgId, points, color = '#10b981') {
         const svg = $(svgId);
         svg.innerHTML = '';
         if (!points || points.length === 0) {
@@ -832,79 +943,159 @@
 
         $('trainingDaysCount').textContent = String(trainingCount);
 
-        drawLineChart('chartWeight', weights, '#ef4444');
-        $('metaWeight').textContent = weights.length ? `Min ${Math.min(...weights.map(x=>x.v)).toFixed(1)} · Max ${Math.max(...weights.map(x=>x.v)).toFixed(1)}` : '—';
+        drawLineChart('chartWeight', weights, '#10b981');
+        $('metaWeight').textContent = weights.length
+          ? `${weights[0].v.toFixed(1)} → ${weights[weights.length - 1].v.toFixed(1)} kg`
+          : '—';
 
-        drawLineChart('chartBurned', burned, '#f87171');
-        $('metaBurned').textContent = burned.length ? `Min ${Math.min(...burned.map(x=>x.v))} · Max ${Math.max(...burned.map(x=>x.v))}` : '—';
+        drawLineChart('chartBurned', burned, '#14b8a6');
+        $('metaBurned').textContent = burned.length
+          ? `Max: ${Math.max(...burned.map(x => x.v))} kcal`
+          : '—';
 
-        // Letzter Stand der Maße
-        let latest = null;
-        for (let i = dates.length - 1; i >= 0; i--) {
-          const m = state.entries[dates[i]].measures;
+        // Letzte Maße anzeigen
+        const latestMeasuresEl = $('latestMeasures');
+        let foundMeasures = null;
+        let foundDate = null;
+        for (const d of Object.keys(state.entries).sort().reverse()) {
+          const m = state.entries[d].measures;
           if (m && Object.keys(m).length > 0) {
-            latest = { date: dates[i], measures: m };
+            foundMeasures = m;
+            foundDate = d;
             break;
           }
         }
-        const mBox = $('latestMeasures');
-        if (!latest) {
-          mBox.textContent = 'Noch keine Maße gespeichert.';
+        if (!foundMeasures) {
+          latestMeasuresEl.innerHTML = 'Noch keine Maße gespeichert.';
         } else {
-          const chips = Object.entries(latest.measures).map(([k, v]) => `
-            <div class="rounded-lg bg-[#0d1016]/90 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
-              <span class="text-xs font-medium text-slate-400">${MEASURE_LABELS[k] || k}</span>
-              <span class="text-sm font-bold text-white">${v} cm</span>
-            </div>
-          `).join('');
-          mBox.innerHTML = `<div class="text-xs text-slate-400 mb-2.5">Stand vom <b class="text-red-400">${latest.date}</b></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">${chips}</div>`;
+          const items = MEASURE_IDS
+            .filter(id => foundMeasures[id] !== undefined && foundMeasures[id] !== '')
+            .map(id => `<div class="rounded-lg bg-[#090f12] border border-emerald-400/15 px-3 py-2 flex justify-between text-xs"><span class="text-slate-400">${MEASURE_LABELS[id]}</span><span class="font-bold text-white">${escapeAttr(foundMeasures[id])} cm</span></div>`)
+            .join('');
+          latestMeasuresEl.innerHTML = `<div class="text-xs text-emerald-400 font-semibold mb-2">Stand: ${foundDate}</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${items}</div>`;
         }
       }
 
-      // Verlauf
       function renderHistory() {
-        const container = $('historyList');
-        container.innerHTML = '';
+        const list = $('historyList');
         const dates = Object.keys(state.entries).sort().reverse();
-
         if (dates.length === 0) {
-          container.innerHTML = `<div class="text-sm text-slate-400 py-6 text-center">Noch keine Einträge vorhanden.</div>`;
+          list.innerHTML = '<div class="text-sm text-slate-400 text-center py-6">Noch keine Einträge vorhanden.</div>';
           return;
         }
-
+        list.innerHTML = '';
         dates.forEach(d => {
           const e = state.entries[d];
           const isRest = e.mode === 'rest';
-          const weekBadge = e.week === 'B'
-            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-orange-950/60 text-orange-300 border border-orange-500/35">Woche B</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-red-950/65 text-red-300 border border-red-500/35">Woche A</span>`;
-          const modeBadge = isRest
-            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800/80 text-slate-300 border border-white/10">Restday</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-950/60 text-rose-200 border border-rose-500/30">Training</span>`;
-          const exCount = (!isRest && Array.isArray(e.exercises)) ? `${e.exercises.length} Übungen` : '';
+          const badgeWeek = e.week
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/35">Woche ${escapeAttr(e.week)}</span>`
+            : '';
+          const badgeType = isRest
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10">Restday</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-600/25 text-emerald-200 border border-emerald-500/40">Training</span>`;
+          const exCount = Array.isArray(e.exercises) ? e.exercises.length : 0;
 
           const item = document.createElement('button');
           item.type = 'button';
-          item.className = 'w-full text-left rounded-xl bg-[#0e1118]/90 hover:bg-[#171c26] border border-white/10 hover:border-red-500/45 p-3.5 flex flex-wrap items-center justify-between gap-2 transition cursor-pointer';
+          item.className = 'w-full text-left rounded-xl bg-[#090f12]/90 hover:bg-[#101c1e] border border-emerald-400/15 hover:border-emerald-500/45 p-3.5 transition flex flex-wrap items-center justify-between gap-2 cursor-pointer';
           item.innerHTML = `
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-white text-sm">${d}</span>
-              ${modeBadge}
-              ${weekBadge}
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-sm font-extrabold text-white">${escapeAttr(d)}</span>
+              ${badgeWeek}
+              ${badgeType}
             </div>
-            <div class="flex items-center gap-3 text-xs text-slate-300">
-              ${exCount ? `<span>${exCount}</span>` : ''}
-              ${e.weight ? `<span class="font-bold text-red-400">${e.weight} kg</span>` : ''}
+            <div class="text-xs text-slate-400 flex items-center gap-3">
+              ${!isRest && exCount > 0 ? `<span>${exCount} Übung${exCount === 1 ? '' : 'en'}</span>` : ''}
+              ${e.burnedKcal ? `<span>${escapeAttr(e.burnedKcal)} kcal</span>` : ''}
+              ${e.weight ? `<span class="font-semibold text-slate-200">${escapeAttr(e.weight)} kg</span>` : ''}
             </div>
           `;
           item.addEventListener('click', () => {
             dateInput.value = d;
             loadDay(d);
-            document.querySelector('[data-tab="tab-today"]').click();
+            document.querySelector('.tab-btn[data-tab="tab-today"]').click();
           });
-          container.appendChild(item);
+          list.appendChild(item);
         });
       }
+
+      // Excel Export (.xlsx) via SheetJS mit CSV-Fallback (UTF-8 BOM, Semikolon)
+      function downloadCSVFallback(overviewRows, exerciseRows) {
+        const toCSV = (rows) => rows.map(row =>
+          row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')
+        ).join('\r\n');
+
+        const csvContent = '\uFEFF' + toCSV(overviewRows) + '\r\n\r\nTRAINING & ÜBUNGEN\r\n' + toCSV(exerciseRows);
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `training-koerper-export-${todayISO()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showStatus('Excel (CSV-Fallback) heruntergeladen ✓', settingsStatusEl);
+      }
+
+      $('exportExcelBtn').addEventListener('click', () => {
+        const dates = Object.keys(state.entries).sort();
+        const overviewHeader = [
+          'Datum', 'Typ', 'Woche', 'Verbrannte Kalorien', 'Gewicht (kg)', 'Skala/Notiz', 'Trainingsnotiz',
+          ...MEASURE_IDS.map(id => `${MEASURE_LABELS[id]} (cm)`)
+        ];
+        const overviewRows = [overviewHeader];
+
+        const exerciseHeader = ['Datum', 'Woche', 'Übung', 'Sätze × Wdh.', 'Gewicht (kg)', 'Notiz'];
+        const exerciseRows = [exerciseHeader];
+
+        dates.forEach(d => {
+          const e = state.entries[d];
+          const m = e.measures || {};
+          overviewRows.push([
+            d,
+            e.mode === 'rest' ? 'Restday' : 'Training',
+            e.week ? `Woche ${e.week}` : '',
+            e.burnedKcal ?? '',
+            e.weight ?? '',
+            e.scaleNote ?? '',
+            e.planNote ?? '',
+            ...MEASURE_IDS.map(id => m[id] ?? '')
+          ]);
+
+          if (Array.isArray(e.exercises) && e.exercises.length > 0) {
+            e.exercises.forEach(ex => {
+              exerciseRows.push([
+                d,
+                e.week ? `Woche ${e.week}` : '',
+                ex.name ?? '',
+                ex.sets ?? '',
+                ex.weight ?? '',
+                ex.note ?? ''
+              ]);
+            });
+          }
+        });
+
+        try {
+          if (typeof XLSX !== 'undefined' && XLSX.utils) {
+            const wb = XLSX.utils.book_new();
+            const wsOverview = XLSX.utils.aoa_to_sheet(overviewRows);
+            const wsExercises = XLSX.utils.aoa_to_sheet(exerciseRows);
+
+            wsOverview['!cols'] = overviewHeader.map(() => ({ wch: 16 }));
+            wsExercises['!cols'] = [{ wch: 12 }, { wch: 10 }, { wch: 28 }, { wch: 16 }, { wch: 14 }, { wch: 24 }];
+
+            XLSX.utils.book_append_sheet(wb, wsOverview, 'Übersicht');
+            XLSX.utils.book_append_sheet(wb, wsExercises, 'Training & Übungen');
+            XLSX.writeFile(wb, `training-koerper-export-${todayISO()}.xlsx`);
+            showStatus('Excel-Datei (.xlsx) heruntergeladen ✓', settingsStatusEl);
+          } else {
+            downloadCSVFallback(overviewRows, exerciseRows);
+          }
+        } catch (err) {
+          console.error('Excel-Export Fehler:', err);
+          downloadCSVFallback(overviewRows, exerciseRows);
+        }
+      });
 
       // Backup Export / Import / Löschen
       $('exportBtn').addEventListener('click', () => {
@@ -927,7 +1118,7 @@
             const parsed = JSON.parse(String(reader.result));
             if (parsed.entries) {
               state.entries = parsed.entries;
-              if (Array.isArray(parsed.templates) && parsed.templates.length) {
+              if (Array.isArray(parsed.templates)) {
                 state.templates = parsed.templates;
               }
             } else {
